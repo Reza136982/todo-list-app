@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/style.css" />
+    <title>لیست کار ها</title>
+  </head>
+  <body dir="rtl">
+    <div class="container">
+      <h1>لیست کار ها</h1>
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="کار جدید را وارد کنید..."
+      />
+      <button onclick="addTask()">افزودن</button>
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+      const taskInput = document.getElementById("taskInput");
+      const taskList = document.getElementById("taskList");
+
+      function addTask() {
+        const taskText = taskInput.value;
+
+        if (taskText === "") {
+          alert("لطفا یک کار را وارد کنید...");
+          return;
+        }
+
+        const li = document.createElement("li");
+
+        li.textContent = taskText;
+
+        const buttonsDiv = document.createElement("div");
+        buttonsDiv.className = "buttons";
+
+        const completeButton = document.createElement("span");
+        completeButton.textContent = "✅";
+        completeButton.className = "complete";
+        completeButton.onclick = completeTask;
+
+        const editBtn = document.createElement("span");
+        editBtn.textContent = "✏️";
+        editBtn.className = "edit";
+        editBtn.onclick = ediTask;
+
+        const deleteBtn = document.createElement("span");
+        deleteBtn.textContent = "❌";
+        deleteBtn.className = "delete";
+        deleteBtn.onclick = deleteTask;
+
+        buttonsDiv.appendChild(deleteBtn);
+        buttonsDiv.appendChild(editBtn);
+        buttonsDiv.appendChild(completeButton);
+
+        li.appendChild(buttonsDiv);
+        taskList.appendChild(li);
+
+        taskInput.value = "";
+      }
+
+      function completeTask() {
+        const li = this.parentElement.parentElement;
+        li.classList.toggle("completed");
+      }
+
+      function deleteTask() {
+        const li = this.parentElement.parentElement;
+        li.remove();
+      }
+
+      function ediTask() {
+        const li = this.parentElement.parentElement;
+        const newTaske = prompt(
+          "متن جدید را وارد کنید...",
+          li.firstChild.textContent
+        );
+
+        if (newTaske !== null && newTaske.trim() !== "") {
+          li.firstChild.textContent = newTaske;
+        }
+      }
+    </script>
+  </body>
+</html>
